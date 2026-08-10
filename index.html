@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Banao — एक क्लिक में प्रोफेशनल रिज्यूमे</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181f;
+    --ink-2:#1c222b;
+    --panel:#1a2027;
+    --panel-2:#232a33;
+    --line-dark:#323a45;
+    --paper:#fbf9f4;
+    --paper-line:#ddd6c4;
+    --gold:#b8873d;
+    --gold-lt:#e9c98a;
+    --muted:#8a93a3;
+    --text-light:#ecebe6;
+    --danger:#c0554a;
+    --radius:6px;
+    --r-bg:#fbf9f4;
+    --r-text:#241f16;
+    --r-text-2:#3a3527;
+    --r-text-3:#8a8267;
+    --r-line:#ddd6c4;
+    --r-skill-bg:#f2e8d0;
+    --r-skill-border:#e3d3a4;
+    --r-skill-text:#5c4a1f;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ink);font-family:'Inter',sans-serif;color:var(--text-light);}
+
+  /* ===== Top bar ===== */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:14px 28px;border-bottom:1px solid var(--line-dark);
+    background:var(--ink-2);
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand .mark{
+    width:30px;height:30px;border:1.5px solid var(--gold);border-radius:2px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Source Serif 4',serif;font-weight:700;color:var(--gold-lt);font-size:15px;
+    transform:rotate(-3deg);
+  }
+  .brand h1{font-family:'Source Serif 4',serif;font-size:19px;font-weight:600;margin:0;letter-spacing:.2px;}
+  .brand span{color:var(--gold-lt);}
+
+  .topbar-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+
+  .toggle-group{display:flex;background:var(--panel-2);border:1px solid var(--line-dark);border-radius:20px;padding:3px;gap:2px;}
+  .toggle-btn{
+    border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:600;
+    padding:6px 13px;border-radius:16px;cursor:pointer;font-family:'Inter',sans-serif;
+    transition:background .15s,color .15s;
+  }
+  .toggle-btn.active{background:var(--gold);color:#221a0d;}
+  .toggle-btn:not(.active):hover{color:var(--text-light);}
+
+  .progress-wrap{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);}
+  .progress-track{width:120px;height:4px;background:var(--line-dark);border-radius:2px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--gold);width:0%;transition:width .35s ease;}
+
+  /* ===== Layout ===== */
+  .layout{display:grid;grid-template-columns:minmax(340px,420px) 1fr;min-height:calc(100vh - 60px);}
+  @media (max-width:920px){.layout{grid-template-columns:1fr;}}
+
+  /* ===== Form panel ===== */
+  .form-panel{
+    background:var(--panel);border-right:1px solid var(--line-dark);
+    padding:28px 26px 120px;overflow-y:auto;max-height:calc(100vh - 60px);
+  }
+  @media (max-width:920px){.form-panel{max-height:none;border-right:none;border-bottom:1px solid var(--line-dark);}}
+
+  .section-block{margin-bottom:30px;}
+  .section-head{
+    display:flex;align-items:baseline;gap:10px;margin-bottom:14px;
+    padding-bottom:8px;border-bottom:1px solid var(--line-dark);
+  }
+  .section-num{font-family:'Source Serif 4',serif;color:var(--gold-lt);font-size:13px;}
+  .section-head h2{font-size:14px;font-weight:600;margin:0;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);}
+
+  label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px;font-weight:500;}
+  label:first-child{margin-top:0;}
+  input[type=text],input[type=email],input[type=tel],textarea{
+    width:100%;background:var(--panel-2);border:1px solid var(--line-dark);color:var(--text-light);
+    padding:9px 11px;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:13.5px;
+    outline:none;transition:border-color .15s;
+  }
+  input:focus,textarea:focus{border-color:var(--gold);}
+  textarea{resize:vertical;min-height:64px;line-height:1.5;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+  .entry-card{
+    background:var(--panel-2);border:1px solid var(--line-dark);border-left:2px solid var(--gold);
+    border-radius:0 var(--radius) var(--radius) 0;padding:14px 14px 6px;margin-bottom:12px;position:relative;
+  }
+  .entry-card .remove-btn{
+    position:absolute;top:10px;right:10px;background:none;border:none;color:var(--muted);
+    cursor:pointer;font-size:16px;line-height:1;padding:2px 6px;border-radius:4px;
+  }
+  .entry-card .remove-btn:hover{color:var(--danger);background:rgba(192,85,74,.12);}
+
+  .add-btn{
+    width:100%;padding:9px;background:transparent;border:1px dashed var(--line-dark);color:var(--muted);
+    border-radius:var(--radius);cursor:pointer;font-size:12.5px;font-weight:500;margin-top:4px;
+    transition:border-color .15s,color .15s;
+  }
+  .add-btn:hover{border-color:var(--gold);color:var(--gold-lt);}
+
+  .hint{font-size:11px;color:var(--muted);margin-top:5px;}
+
+  .generate-btn{
+    position:sticky;bottom:0;width:100%;margin-top:26px;padding:14px;
+    background:var(--gold);color:#221a0d;border:none;border-radius:var(--radius);
+    font-size:14.5px;font-weight:700;letter-spacing:.02em;cursor:pointer;
+    font-family:'Inter',sans-serif;transition:background .15s,transform .1s;
+  }
+  .generate-btn:hover{background:var(--gold-lt);}
+  .generate-btn:active{transform:scale(.985);}
+
+  /* ===== Preview panel ===== */
+  .preview-panel{
+    background:#0f1318;padding:36px 30px;display:flex;flex-direction:column;align-items:center;
+    overflow-y:auto;max-height:calc(100vh - 60px);
+  }
+  .preview-toolbar{width:100%;max-width:760px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+  .preview-toolbar .status{font-size:12px;color:var(--muted);}
+  .download-btn{
+    background:transparent;border:1px solid var(--line-dark);color:var(--text-light);
+    padding:8px 16px;border-radius:var(--radius);font-size:12.5px;font-weight:500;cursor:pointer;
+    display:flex;align-items:center;gap:6px;
+  }
+  .download-btn:hover{border-color:var(--gold);color:var(--gold-lt);}
+
+  #resume-page{
+    width:100%;max-width:760px;min-height:1000px;background:var(--r-bg);color:var(--r-text);
+    box-shadow:0 20px 60px rgba(0,0,0,.45);padding:56px 58px;font-family:'Source Serif 4',serif;
+    transition:background .2s,color .2s;
+  }
+  #resume-page.theme-dark{
+    --r-bg:#1c2129;
+    --r-text:#f1efe8;
+    --r-text-2:#d3cfc3;
+    --r-text-3:#a9a190;
+    --r-line:#3a4150;
+    --r-skill-bg:#33302180;
+    --r-skill-border:#5c4a1f;
+    --r-skill-text:#e9c98a;
+  }
+  .r-name{font-size:34px;font-weight:600;margin:0;letter-spacing:.2px;color:var(--r-text);}
+  .r-title{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:6px 0 0;font-weight:600;}
+  .r-contact{
+    font-family:'Inter',sans-serif;font-size:12px;color:var(--r-text-3);margin-top:14px;
+    display:flex;flex-wrap:wrap;gap:0;
+  }
+  .r-contact span{position:relative;padding-right:14px;margin-right:10px;}
+  .r-contact span:not(:last-child)::after{content:'◆';position:absolute;right:-1px;top:1px;font-size:5px;color:var(--gold);}
+
+  .r-rule{height:1px;background:var(--r-line);margin:24px 0;position:relative;}
+  .r-rule::after{content:'';position:absolute;left:0;top:-1px;width:44px;height:3px;background:var(--gold);}
+
+  .r-section{margin-bottom:22px;}
+  .r-section h3{
+    font-family:'Inter',sans-serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:700;color:var(--r-text);margin:0 0 12px;display:flex;align-items:center;gap:8px;
+  }
+  .r-section h3::after{content:'';flex:1;height:1px;background:var(--r-line);}
+
+  .r-summary{font-size:14px;line-height:1.75;color:var(--r-text-2);}
+
+  .r-item{margin-bottom:14px;}
+  .r-item-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .r-item-title{font-size:15px;font-weight:600;color:var(--r-text);}
+  .r-item-sub{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--gold);font-weight:600;margin-top:1px;}
+  .r-item-meta{font-family:'Inter',sans-serif;font-size:11.5px;color:var(--r-text-3);white-space:nowrap;}
+  .r-item-desc{font-size:13.5px;line-height:1.65;color:var(--r-text-2);margin-top:6px;}
+  .r-item-desc ul{margin:4px 0 0;padding-left:18px;}
+  .r-item-desc li{margin-bottom:3px;}
+
+  .r-skills{display:flex;flex-wrap:wrap;gap:8px;}
+  .r-skill-tag{
+    font-family:'Inter',sans-serif;font-size:12px;font-weight:500;color:var(--r-skill-text);
+    background:var(--r-skill-bg);border:1px solid var(--r-skill-border);padding:4px 12px;border-radius:20px;
+  }
+  .r-empty{color:var(--r-text-3);font-size:13px;font-style:italic;font-family:'Inter',sans-serif;}
+
+  /* ===== Photo upload (form) ===== */
+  .photo-upload{
+    display:flex;align-items:center;gap:14px;margin-bottom:4px;
+  }
+  .photo-preview{
+    width:64px;height:64px;border-radius:50%;background:var(--panel-2);
+    border:1px dashed var(--line-dark);flex-shrink:0;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:10px;text-align:center;
+  }
+  .photo-preview img{width:100%;height:100%;object-fit:cover;}
+  .photo-actions{display:flex;flex-direction:column;gap:6px;}
+  .photo-btn{
+    background:var(--panel-2);border:1px solid var(--line-dark);color:var(--text-light);
+    padding:7px 12px;border-radius:var(--radius);font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;
+  }
+  .photo-btn:hover{border-color:var(--gold);color:var(--gold-lt);}
+  .photo-remove{
+    background:none;border:none;color:var(--muted);font-size:11.5px;cursor:pointer;padding:0;text-align:left;
+  }
+  .photo-remove:hover{color:var(--danger);}
+
+  /* ===== Photo on resume ===== */
+  .r-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;}
+  .r-header-text{flex:1;min-width:0;}
+  .r-photo{
+    width:96px;height:96px;border-radius:50%;object-fit:cover;flex-shrink:0;
+    border:3px solid var(--r-bg);box-shadow:0 0 0 1px var(--r-line);
+  }
+  .r-photo-wrap{display:none;}
+  .r-photo-wrap.has-photo{display:block;}
+
+  @media print{
+    .topbar,.form-panel,.preview-toolbar,#resume-page ~ *{display:none !important;}
+    .layout{display:block;}
+    .preview-panel{background:#fff;padding:0;max-height:none;overflow:visible;}
+    #resume-page{box-shadow:none;max-width:100%;padding:20mm;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">R</div>
+    <h1>Resume<span>Banao</span></h1>
+  </div>
+  <div class="topbar-right">
+    <div class="toggle-group" id="lang-toggle">
+      <button class="toggle-btn active" data-lang="hi" onclick="setLang('hi')">हिंदी</button>
+      <button class="toggle-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+    <div class="toggle-group" id="theme-toggle">
+      <button class="toggle-btn active" data-theme="light" onclick="setTheme('light')">☀ Light</button>
+      <button class="toggle-btn" data-theme="dark" onclick="setTheme('dark')">☾ Dark</button>
+    </div>
+    <div class="progress-wrap">
+      <span id="progress-label">0% पूरा</span>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- FORM PANEL -->
+  <div class="form-panel" id="form-panel">
+
+    <div class="section-block">
+      <div class="section-head"><span class="section-num">01</span><h2 data-i18n="sec_personal">व्यक्तिगत जानकारी</h2></div>
+      <label data-i18n="lbl_photo">प्रोफ़ाइल फोटो (वैकल्पिक)</label>
+      <div class="photo-upload">
+        <div class="photo-preview" id="photo-preview" data-i18n="no_photo">फोटो नहीं</div>
+        <div class="photo-actions">
+          <label class="photo-btn" for="f-photo" style="margin:0;" data-i18n="choose_photo">फोटो चुनें</label>
+          <input type="file" id="f-photo" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+          <button class="photo-remove" onclick="removePhoto()" data-i18n="remove_photo">फोटो हटाएं</button>
+        </div>
+      </div>
+
+      <label for="f-name" data-i18n="lbl_name">पूरा नाम</label>
+      <input type="text" id="f-name" data-i18n-ph="ph_name" placeholder="राहुल शर्मा">
+
+      <label for="f-role" data-i18n="lbl_role">पद / प्रोफ़ाइल शीर्षक</label>
+      <input type="text" id="f-role" data-i18n-ph="ph_role" placeholder="जैसे — सॉफ्टवेयर इंजीनियर">
+
+      <div class="row2">
+        <div>
+          <label for="f-email" data-i18n="lbl_email">ईमेल</label>
+          <input type="email" id="f-email" placeholder="rahul@email.com">
+        </div>
+        <div>
+          <label for="f-phone" data-i18n="lbl_phone">फ़ोन नंबर</label>
+          <input type="tel" id="f-phone" placeholder="+91 98765 43210">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="f-location" data-i18n="lbl_location">शहर</label>
+          <input type="text" id="f-location" data-i18n-ph="ph_location" placeholder="सहारनपुर, उत्तर प्रदेश">
+        </div>
+        <div>
+          <label for="f-link" data-i18n="lbl_link">LinkedIn / पोर्टफोलियो</label>
+          <input type="text" id="f-link" placeholder="linkedin.com/in/rahul">
+        </div>
+      </div>
+
+      <label for="f-summary" data-i18n="lbl_summary">प्रोफ़ाइल सारांश (2-3 लाइन)</label>
+      <textarea id="f-summary" data-i18n-ph="ph_summary" placeholder="अपने बारे में संक्षेप में लिखें — अनुभव, ताकत और लक्ष्य"></textarea>
+    </div>
+
+    <div class="section-block">
+      <div class="section-head"><span class="section-num">02</span><h2 data-i18n="sec_education">शिक्षा</h2></div>
+      <div id="education-list"></div>
+      <button class="add-btn" onclick="addEducation()" data-i18n="add_education">+ शिक्षा जोड़ें</button>
+    </div>
+
+    <div class="section-block">
+      <div class="section-head"><span class="section-num">03</span><h2 data-i18n="sec_experience">कार्य अनुभव</h2></div>
+      <div id="experience-list"></div>
+      <button class="add-btn" onclick="addExperience()" data-i18n="add_experience">+ अनुभव जोड़ें</button>
+    </div>
+
+    <div class="section-block">
+      <div class="section-head"><span class="section-num">04</span><h2 data-i18n="sec_projects">प्रोजेक्ट्स</h2></div>
+      <div id="project-list"></div>
+      <button class="add-btn" onclick="addProject()" data-i18n="add_project">+ प्रोजेक्ट जोड़ें</button>
+    </div>
+
+    <div class="section-block">
+      <div class="section-head"><span class="section-num">05</span><h2 data-i18n="sec_skills">स्किल्स</h2></div>
+      <label for="f-skills" data-i18n="lbl_comma">कॉमा (,) से अलग करके लिखें</label>
+      <textarea id="f-skills" data-i18n-ph="ph_skills" placeholder="जैसे — JavaScript, Python, Team Leadership, Excel"></textarea>
+      <div class="hint" data-i18n="hint_skills">हर स्किल को कॉमा से अलग करें — रिज्यूमे में अपने आप टैग बन जाएँगे</div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-head"><span class="section-num">06</span><h2 data-i18n="sec_langs">भाषाएँ</h2></div>
+      <label for="f-langs" data-i18n="lbl_comma">कॉमा (,) से अलग करके लिखें</label>
+      <input type="text" id="f-langs" data-i18n-ph="ph_langs" placeholder="जैसे — हिंदी, अंग्रेज़ी">
+    </div>
+
+    <button class="generate-btn" onclick="generateResume()" data-i18n="generate_btn">✦ एक क्लिक में रिज्यूमे बनाएं</button>
+  </div>
+
+  <!-- PREVIEW PANEL -->
+  <div class="preview-panel">
+    <div class="preview-toolbar">
+      <span class="status" id="preview-status" data-i18n="status_default">लाइव प्रीव्यू — फॉर्म भरते ही यहाँ दिखेगा</span>
+      <button class="download-btn" onclick="window.print()" data-i18n="download_btn">⭳ PDF डाउनलोड करें</button>
+    </div>
+
+    <div id="resume-page">
+      <div class="r-header">
+        <div class="r-header-text">
+          <h1 class="r-name" id="r-name" data-i18n="ph_r_name">आपका नाम</h1>
+          <p class="r-title" id="r-title" data-i18n="ph_r_title">आपका पद यहाँ दिखेगा</p>
+          <div class="r-contact" id="r-contact"></div>
+        </div>
+        <div class="r-photo-wrap" id="r-photo-wrap">
+          <img class="r-photo" id="r-photo" src="" alt="profile photo">
+        </div>
+      </div>
+
+      <div class="r-rule"></div>
+
+      <div class="r-section" id="section-summary">
+        <h3 data-i18n="r_sec_summary">प्रोफ़ाइल सारांश</h3>
+        <p class="r-summary" id="r-summary" data-i18n="ph_r_summary">बाईं ओर फॉर्म भरें और "रिज्यूमे बनाएं" दबाएं — यहाँ आपका पूरा रिज्यूमे तैयार होकर दिखेगा।</p>
+      </div>
+
+      <div class="r-section" id="section-experience">
+        <h3 data-i18n="r_sec_experience">कार्य अनुभव</h3>
+        <div id="r-experience"><p class="r-empty" data-i18n="empty_experience">कोई अनुभव नहीं जोड़ा गया</p></div>
+      </div>
+
+      <div class="r-section" id="section-education">
+        <h3 data-i18n="r_sec_education">शिक्षा</h3>
+        <div id="r-education"><p class="r-empty" data-i18n="empty_education">कोई शिक्षा नहीं जोड़ी गई</p></div>
+      </div>
+
+      <div class="r-section" id="section-projects">
+        <h3 data-i18n="r_sec_projects">प्रोजेक्ट्स</h3>
+        <div id="r-projects"><p class="r-empty" data-i18n="empty_projects">कोई प्रोजेक्ट नहीं जोड़ा गया</p></div>
+      </div>
+
+      <div class="r-section" id="section-skills">
+        <h3 data-i18n="r_sec_skills">स्किल्स</h3>
+        <div class="r-skills" id="r-skills"><p class="r-empty" data-i18n="empty_skills">कोई स्किल नहीं जोड़ी गई</p></div>
+      </div>
+
+      <div class="r-section" id="section-langs">
+        <h3 data-i18n="r_sec_langs">भाषाएँ</h3>
+        <p class="r-summary" id="r-langs">—</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let eduCount = 0, expCount = 0, projCount = 0;
+let photoData = null;
+let currentLang = 'hi';
+
+const T = {
+  hi: {
+    sec_personal:'व्यक्तिगत जानकारी', sec_education:'शिक्षा', sec_experience:'कार्य अनुभव',
+    sec_projects:'प्रोजेक्ट्स', sec_skills:'स्किल्स', sec_langs:'भाषाएँ',
+    lbl_photo:'प्रोफ़ाइल फोटो (वैकल्पिक)', no_photo:'फोटो नहीं', choose_photo:'फोटो चुनें', remove_photo:'फोटो हटाएं',
+    lbl_name:'पूरा नाम', ph_name:'राहुल शर्मा',
+    lbl_role:'पद / प्रोफ़ाइल शीर्षक', ph_role:'जैसे — सॉफ्टवेयर इंजीनियर',
+    lbl_email:'ईमेल', lbl_phone:'फ़ोन नंबर',
+    lbl_location:'शहर', ph_location:'सहारनपुर, उत्तर प्रदेश',
+    lbl_link:'LinkedIn / पोर्टफोलियो',
+    lbl_summary:'प्रोफ़ाइल सारांश (2-3 लाइन)', ph_summary:'अपने बारे में संक्षेप में लिखें — अनुभव, ताकत और लक्ष्य',
+    add_education:'+ शिक्षा जोड़ें', add_experience:'+ अनुभव जोड़ें', add_project:'+ प्रोजेक्ट जोड़ें',
+    lbl_comma:'कॉमा (,) से अलग करके लिखें', ph_skills:'जैसे — JavaScript, Python, Team Leadership, Excel',
+    hint_skills:'हर स्किल को कॉमा से अलग करें — रिज्यूमे में अपने आप टैग बन जाएँगे',
+    ph_langs:'जैसे — हिंदी, अंग्रेज़ी',
+    generate_btn:'✦ एक क्लिक में रिज्यूमे बनाएं',
+    status_default:'लाइव प्रीव्यू — फॉर्म भरते ही यहाँ दिखेगा', status_ready:'✓ रिज्यूमे तैयार है',
+    download_btn:'⭳ PDF डाउनलोड करें',
+    ph_r_name:'आपका नाम', ph_r_title:'आपका पद यहाँ दिखेगा',
+    ph_r_summary:'बाईं ओर फॉर्म भरें और "रिज्यूमे बनाएं" दबाएं — यहाँ आपका पूरा रिज्यूमे तैयार होकर दिखेगा।',
+    r_sec_summary:'प्रोफ़ाइल सारांश', r_sec_experience:'कार्य अनुभव', r_sec_education:'शिक्षा',
+    r_sec_projects:'प्रोजेक्ट्स', r_sec_skills:'स्किल्स', r_sec_langs:'भाषाएँ',
+    empty_experience:'कोई अनुभव नहीं जोड़ा गया', empty_education:'कोई शिक्षा नहीं जोड़ी गई',
+    empty_projects:'कोई प्रोजेक्ट नहीं जोड़ा गया', empty_skills:'कोई स्किल नहीं जोड़ी गई',
+    edu_degree:'डिग्री / कोर्स', edu_degree_ph:'जैसे — B.Tech कंप्यूटर साइंस',
+    edu_inst:'संस्थान का नाम', edu_inst_ph:'जैसे — दिल्ली विश्वविद्यालय',
+    edu_year:'वर्ष', edu_year_ph:'2020 - 2024',
+    edu_grade:'ग्रेड / % (वैकल्पिक)', edu_grade_ph:'8.5 CGPA',
+    exp_role:'पद (Role)', exp_role_ph:'जैसे — जूनियर डेवलपर',
+    exp_company:'कंपनी का नाम', exp_company_ph:'जैसे — ABC टेक्नोलॉजीज़',
+    exp_duration:'समयावधि', exp_duration_ph:'जनवरी 2023 - अभी तक',
+    exp_desc:'काम का विवरण (हर लाइन नया पॉइंट बनेगी)', exp_desc_ph:'जैसे — टीम के साथ मिलकर वेबसाइट बनाई\nग्राहकों की समस्याएं हल कीं',
+    proj_name:'प्रोजेक्ट का नाम', proj_name_ph:'जैसे — पर्सनल पोर्टफोलियो वेबसाइट',
+    proj_desc:'विवरण', proj_desc_ph:'प्रोजेक्ट में क्या किया, किन टूल्स का इस्तेमाल हुआ',
+    progress_suffix:'% पूरा', alert_img:'कृपया सिर्फ इमेज फ़ाइल चुनें (jpg, png आदि)', alert_size:'फोटो का साइज़ 4MB से कम रखें'
+  },
+  en: {
+    sec_personal:'Personal information', sec_education:'Education', sec_experience:'Work experience',
+    sec_projects:'Projects', sec_skills:'Skills', sec_langs:'Languages',
+    lbl_photo:'Profile photo (optional)', no_photo:'No photo', choose_photo:'Choose photo', remove_photo:'Remove photo',
+    lbl_name:'Full name', ph_name:'Rahul Sharma',
+    lbl_role:'Job title / headline', ph_role:'e.g. — Software Engineer',
+    lbl_email:'Email', lbl_phone:'Phone number',
+    lbl_location:'City', ph_location:'Saharanpur, Uttar Pradesh',
+    lbl_link:'LinkedIn / Portfolio',
+    lbl_summary:'Profile summary (2-3 lines)', ph_summary:'Write briefly about yourself — experience, strengths and goals',
+    add_education:'+ Add education', add_experience:'+ Add experience', add_project:'+ Add project',
+    lbl_comma:'Separate with commas (,)', ph_skills:'e.g. — JavaScript, Python, Team Leadership, Excel',
+    hint_skills:'Separate each skill with a comma — they turn into tags on the resume automatically',
+    ph_langs:'e.g. — Hindi, English',
+    generate_btn:'✦ Build resume in one click',
+    status_default:'Live preview — appears here as you fill the form', status_ready:'✓ Resume is ready',
+    download_btn:'⭳ Download PDF',
+    ph_r_name:'Your name', ph_r_title:'Your job title will show here',
+    ph_r_summary:'Fill the form on the left and click "Build resume" — your complete resume will appear here.',
+    r_sec_summary:'Profile summary', r_sec_experience:'Work experience', r_sec_education:'Education',
+    r_sec_projects:'Projects', r_sec_skills:'Skills', r_sec_langs:'Languages',
+    empty_experience:'No experience added', empty_education:'No education added',
+    empty_projects:'No project added', empty_skills:'No skills added',
+    edu_degree:'Degree / course', edu_degree_ph:'e.g. — B.Tech Computer Science',
+    edu_inst:'Institute name', edu_inst_ph:'e.g. — Delhi University',
+    edu_year:'Year', edu_year_ph:'2020 - 2024',
+    edu_grade:'Grade / % (optional)', edu_grade_ph:'8.5 CGPA',
+    exp_role:'Role', exp_role_ph:'e.g. — Junior Developer',
+    exp_company:'Company name', exp_company_ph:'e.g. — ABC Technologies',
+    exp_duration:'Duration', exp_duration_ph:'Jan 2023 - Present',
+    exp_desc:'Work description (each line becomes a bullet point)', exp_desc_ph:'e.g. — Built the website with the team\nResolved customer issues',
+    proj_name:'Project name', proj_name_ph:'e.g. — Personal portfolio website',
+    proj_desc:'Description', proj_desc_ph:'What you built, tools used',
+    progress_suffix:'% complete', alert_img:'Please choose an image file only (jpg, png etc.)', alert_size:'Keep the photo under 4MB'
+  }
+};
+
+function t(key){ return T[currentLang][key] || key; }
+
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll('#lang-toggle .toggle-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.getElementById('photo-preview').textContent = photoData ? '' : t('no_photo');
+  if(photoData){ document.getElementById('photo-preview').innerHTML = `<img src="${photoData}" alt="preview">`; }
+
+  document.querySelectorAll('#education-list .entry-card').forEach(refreshEducationLabels);
+  document.querySelectorAll('#experience-list .entry-card').forEach(refreshExperienceLabels);
+  document.querySelectorAll('#project-list .entry-card').forEach(refreshProjectLabels);
+
+  const status = document.getElementById('preview-status');
+  status.textContent = status.dataset.ready === 'true' ? t('status_ready') : t('status_default');
+
+  updateProgress();
+}
+
+function setTheme(theme){
+  document.querySelectorAll('#theme-toggle .toggle-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
+  document.getElementById('resume-page').classList.toggle('theme-dark', theme === 'dark');
+}
+
+function refreshEducationLabels(card){
+  card.querySelector('.edu-degree-lbl').textContent = t('edu_degree');
+  card.querySelector('.edu-degree').placeholder = t('edu_degree_ph');
+  card.querySelector('.edu-inst-lbl').textContent = t('edu_inst');
+  card.querySelector('.edu-inst').placeholder = t('edu_inst_ph');
+  card.querySelector('.edu-year-lbl').textContent = t('edu_year');
+  card.querySelector('.edu-year').placeholder = t('edu_year_ph');
+  card.querySelector('.edu-grade-lbl').textContent = t('edu_grade');
+  card.querySelector('.edu-grade').placeholder = t('edu_grade_ph');
+}
+function refreshExperienceLabels(card){
+  card.querySelector('.exp-role-lbl').textContent = t('exp_role');
+  card.querySelector('.exp-role').placeholder = t('exp_role_ph');
+  card.querySelector('.exp-company-lbl').textContent = t('exp_company');
+  card.querySelector('.exp-company').placeholder = t('exp_company_ph');
+  card.querySelector('.exp-duration-lbl').textContent = t('exp_duration');
+  card.querySelector('.exp-duration').placeholder = t('exp_duration_ph');
+  card.querySelector('.exp-desc-lbl').textContent = t('exp_desc');
+  card.querySelector('.exp-desc').placeholder = t('exp_desc_ph');
+}
+function refreshProjectLabels(card){
+  card.querySelector('.proj-name-lbl').textContent = t('proj_name');
+  card.querySelector('.proj-name').placeholder = t('proj_name_ph');
+  card.querySelector('.proj-desc-lbl').textContent = t('proj_desc');
+  card.querySelector('.proj-desc').placeholder = t('proj_desc_ph');
+}
+
+function handlePhotoUpload(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){
+    alert(t('alert_img'));
+    return;
+  }
+  if(file.size > 4 * 1024 * 1024){
+    alert(t('alert_size'));
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    photoData = e.target.result;
+    document.getElementById('photo-preview').innerHTML = `<img src="${photoData}" alt="preview">`;
+    syncPhotoToResume();
+  };
+  reader.readAsDataURL(file);
+}
+
+function removePhoto(){
+  photoData = null;
+  document.getElementById('f-photo').value = '';
+  document.getElementById('photo-preview').textContent = t('no_photo');
+  syncPhotoToResume();
+}
+
+function syncPhotoToResume(){
+  const wrap = document.getElementById('r-photo-wrap');
+  const img = document.getElementById('r-photo');
+  if(photoData){
+    img.src = photoData;
+    wrap.classList.add('has-photo');
+  } else {
+    img.src = '';
+    wrap.classList.remove('has-photo');
+  }
+}
+
+function addEducation(){
+  eduCount++;
+  const id = 'edu-' + eduCount;
+  const div = document.createElement('div');
+  div.className = 'entry-card';
+  div.id = id;
+  div.innerHTML = `
+    <button class="remove-btn" onclick="document.getElementById('${id}').remove()">✕</button>
+    <label class="edu-degree-lbl">${t('edu_degree')}</label>
+    <input type="text" class="edu-degree" placeholder="${t('edu_degree_ph')}">
+    <label class="edu-inst-lbl">${t('edu_inst')}</label>
+    <input type="text" class="edu-inst" placeholder="${t('edu_inst_ph')}">
+    <div class="row2">
+      <div><label class="edu-year-lbl">${t('edu_year')}</label><input type="text" class="edu-year" placeholder="${t('edu_year_ph')}"></div>
+      <div><label class="edu-grade-lbl">${t('edu_grade')}</label><input type="text" class="edu-grade" placeholder="${t('edu_grade_ph')}"></div>
+    </div>
+  `;
+  document.getElementById('education-list').appendChild(div);
+}
+
+function addExperience(){
+  expCount++;
+  const id = 'exp-' + expCount;
+  const div = document.createElement('div');
+  div.className = 'entry-card';
+  div.id = id;
+  div.innerHTML = `
+    <button class="remove-btn" onclick="document.getElementById('${id}').remove()">✕</button>
+    <label class="exp-role-lbl">${t('exp_role')}</label>
+    <input type="text" class="exp-role" placeholder="${t('exp_role_ph')}">
+    <label class="exp-company-lbl">${t('exp_company')}</label>
+    <input type="text" class="exp-company" placeholder="${t('exp_company_ph')}">
+    <label class="exp-duration-lbl">${t('exp_duration')}</label>
+    <input type="text" class="exp-duration" placeholder="${t('exp_duration_ph')}">
+    <label class="exp-desc-lbl">${t('exp_desc')}</label>
+    <textarea class="exp-desc" placeholder="${t('exp_desc_ph')}"></textarea>
+  `;
+  document.getElementById('experience-list').appendChild(div);
+}
+
+function addProject(){
+  projCount++;
+  const id = 'proj-' + projCount;
+  const div = document.createElement('div');
+  div.className = 'entry-card';
+  div.id = id;
+  div.innerHTML = `
+    <button class="remove-btn" onclick="document.getElementById('${id}').remove()">✕</button>
+    <label class="proj-name-lbl">${t('proj_name')}</label>
+    <input type="text" class="proj-name" placeholder="${t('proj_name_ph')}">
+    <label class="proj-desc-lbl">${t('proj_desc')}</label>
+    <textarea class="proj-desc" placeholder="${t('proj_desc_ph')}"></textarea>
+  `;
+  document.getElementById('project-list').appendChild(div);
+}
+
+function esc(s){
+  const d = document.createElement('div');
+  d.innerText = s || '';
+  return d.innerHTML;
+}
+
+function generateResume(){
+  const name = document.getElementById('f-name').value.trim();
+  const role = document.getElementById('f-role').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const location = document.getElementById('f-location').value.trim();
+  const link = document.getElementById('f-link').value.trim();
+  const summary = document.getElementById('f-summary').value.trim();
+  const skillsRaw = document.getElementById('f-skills').value.trim();
+  const langsRaw = document.getElementById('f-langs').value.trim();
+
+  const rName = document.getElementById('r-name');
+  const rTitle = document.getElementById('r-title');
+  const rSummary = document.getElementById('r-summary');
+
+  rName.textContent = name || t('ph_r_name');
+  rName.removeAttribute('data-i18n');
+  if(!name) rName.setAttribute('data-i18n','ph_r_name');
+
+  rTitle.textContent = role || t('ph_r_title');
+  rTitle.removeAttribute('data-i18n');
+  if(!role) rTitle.setAttribute('data-i18n','ph_r_title');
+
+  const contactParts = [location, phone, email, link].filter(Boolean);
+  document.getElementById('r-contact').innerHTML = contactParts.map(c => `<span>${esc(c)}</span>`).join('');
+
+  rSummary.textContent = summary || t('ph_r_summary');
+  rSummary.removeAttribute('data-i18n');
+  if(!summary) rSummary.setAttribute('data-i18n','ph_r_summary');
+
+  // Education
+  const eduCards = document.querySelectorAll('#education-list .entry-card');
+  const eduHtml = Array.from(eduCards).map(card => {
+    const degree = card.querySelector('.edu-degree').value.trim();
+    const inst = card.querySelector('.edu-inst').value.trim();
+    const year = card.querySelector('.edu-year').value.trim();
+    const grade = card.querySelector('.edu-grade').value.trim();
+    if(!degree && !inst) return '';
+    return `<div class="r-item">
+      <div class="r-item-head">
+        <span class="r-item-title">${esc(inst)}</span>
+        <span class="r-item-meta">${esc(year)}</span>
+      </div>
+      <div class="r-item-sub">${esc(degree)}${grade ? ' · ' + esc(grade) : ''}</div>
+    </div>`;
+  }).filter(Boolean).join('');
+  document.getElementById('r-education').innerHTML = eduHtml || `<p class="r-empty">${t('empty_education')}</p>`;
+
+  // Experience
+  const expCards = document.querySelectorAll('#experience-list .entry-card');
+  const expHtml = Array.from(expCards).map(card => {
+    const role_ = card.querySelector('.exp-role').value.trim();
+    const company = card.querySelector('.exp-company').value.trim();
+    const duration = card.querySelector('.exp-duration').value.trim();
+    const desc = card.querySelector('.exp-desc').value.trim();
+    if(!role_ && !company) return '';
+    const bullets = desc.split('\n').map(l => l.trim()).filter(Boolean);
+    const bulletHtml = bullets.length ? `<ul>${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : '';
+    return `<div class="r-item">
+      <div class="r-item-head">
+        <span class="r-item-title">${esc(role_)}</span>
+        <span class="r-item-meta">${esc(duration)}</span>
+      </div>
+      <div class="r-item-sub">${esc(company)}</div>
+      <div class="r-item-desc">${bulletHtml}</div>
+    </div>`;
+  }).filter(Boolean).join('');
+  document.getElementById('r-experience').innerHTML = expHtml || `<p class="r-empty">${t('empty_experience')}</p>`;
+
+  // Projects
+  const projCards = document.querySelectorAll('#project-list .entry-card');
+  const projHtml = Array.from(projCards).map(card => {
+    const pname = card.querySelector('.proj-name').value.trim();
+    const pdesc = card.querySelector('.proj-desc').value.trim();
+    if(!pname) return '';
+    return `<div class="r-item">
+      <div class="r-item-title">${esc(pname)}</div>
+      <div class="r-item-desc">${esc(pdesc)}</div>
+    </div>`;
+  }).filter(Boolean).join('');
+  document.getElementById('r-projects').innerHTML = projHtml || `<p class="r-empty">${t('empty_projects')}</p>`;
+
+  // Skills
+  const skills = skillsRaw.split(',').map(s => s.trim()).filter(Boolean);
+  document.getElementById('r-skills').innerHTML = skills.length
+    ? skills.map(s => `<span class="r-skill-tag">${esc(s)}</span>`).join('')
+    : `<p class="r-empty">${t('empty_skills')}</p>`;
+
+  // Languages
+  const langs = langsRaw.split(',').map(s => s.trim()).filter(Boolean);
+  document.getElementById('r-langs').innerText = langs.length ? langs.join(' · ') : '—';
+
+  const status = document.getElementById('preview-status');
+  status.textContent = t('status_ready');
+  status.dataset.ready = 'true';
+  status.removeAttribute('data-i18n');
+  updateProgress();
+
+  document.querySelector('.preview-panel').scrollTo({top:0, behavior:'smooth'});
+}
+
+function updateProgress(){
+  const fields = [
+    document.getElementById('f-name').value,
+    document.getElementById('f-role').value,
+    document.getElementById('f-email').value,
+    document.getElementById('f-phone').value,
+    document.getElementById('f-summary').value,
+    document.getElementById('f-skills').value
+  ];
+  let filled = fields.filter(v => v.trim()).length;
+  let total = fields.length + 2;
+  if(document.querySelectorAll('#education-list .entry-card').length) filled++;
+  if(document.querySelectorAll('#experience-list .entry-card').length) filled++;
+  const pct = Math.round((filled/total)*100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = pct + t('progress_suffix');
+}
+
+document.getElementById('form-panel').addEventListener('input', updateProgress);
+
+// Seed with one education and one experience row so form doesn't look empty
+addEducation();
+addExperience();
+updateProgress();
+</script>
+
+</body>
+</html>
